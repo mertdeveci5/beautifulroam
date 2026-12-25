@@ -3,7 +3,7 @@
 A calmer [Pi Roam](https://pi.dev). Your sessions become a list of conversations, panes lie flat on a quiet frame, and
 colour appears only where something waits for you.
 
-![A session in Beautiful Roam: the list of conversations on the left, the agent's answer on the right](pictures/conversation.png)
+![A session in Beautiful Roam: the list of conversations on the left, the agent's answer on the right](pictures/conversation.webp)
 
 ## Install
 
@@ -24,7 +24,7 @@ pi-roam plugin off mertdeveci.beautifulroam
 
 | Before | With Beautiful Roam |
 | --- | --- |
-| ![Pi Roam's own list and conversation](pictures/conversation-before.png) | ![The same session in Beautiful Roam](pictures/conversation.png) |
+| ![Pi Roam's own list and conversation](pictures/conversation-before.webp) | ![The same session in Beautiful Roam](pictures/conversation.webp) |
 
 **The list reads like messages.** Every session has a face of its own, made from its id, so you find it by sight. Under
 the name stands what was said last. When an answer ends in a question, the line shows the question, because that is what
@@ -32,11 +32,10 @@ waits for you.
 
 **Blue means something.** It marks what you can press, what is working and what is new. Everything else is ink on white.
 
-**Work folds away.** Commands, files read and thoughts become one line under the agent's words. Press it to see each step
-beside the conversation.
+**Panes are cards.** Open a file, the agent's steps or a terminal beside the chat and each gets its own card. Drag the
+gap between them.
 
-**Panes are cards.** Open a file, the steps or a terminal beside the chat and each gets its own card. Drag the gap
-between them.
+**Your words stand on the page.** No bubble around them, and the lines about the agent's work are as quiet as a note.
 
 **One mark.** A grid of dots is the start screen's mark, each session's face and the sign that an agent is working.
 
@@ -44,7 +43,7 @@ It works in light and dark, on a phone, with reduced motion and reduced transpar
 
 | Dark | Phone |
 | --- | --- |
-| ![The conversation in dark](pictures/dark.png) | ![The list on a phone](pictures/phone.png) |
+| ![An agent's steps beside the chat, in dark](pictures/dark.webp) | <img src="pictures/phone.webp" alt="The list on a phone" width="260"> |
 
 ## What it stores
 

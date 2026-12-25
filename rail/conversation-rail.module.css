@@ -164,10 +164,13 @@
 	}
 }
 
-/* A session. Its last cell holds the line that draws the card, so it stays in view where Pi Roam would swap it for the
- * row's menu; the menu takes the time's place instead. */
+/* A session: its name, then its time, which takes the room its language needs. The last cell holds the line that draws the
+ * card, so it stays in view where Pi Roam would swap it for the row's menu; the menu takes the time's place instead. */
 .rail :has(> [data-coding-row]):has([data-beautifulroam-session]) {
-	display: block;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	column-gap: 0.5rem;
+	align-items: start;
 	min-block-size: 3.25rem;
 	padding: 0.4375rem 0.625rem 0.4375rem calc(var(--face) + 1.125rem);
 	border-radius: 0.75rem;
@@ -181,7 +184,6 @@
 
 .rail :has([data-beautifulroam-session]) > [data-coding-row] {
 	display: block;
-	max-inline-size: calc(100% - 2.25rem);
 	color: var(--br-ink);
 	line-height: 1.25rem;
 }

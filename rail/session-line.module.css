@@ -31,9 +31,11 @@
 	block-size: 1.375rem;
 }
 
+/* The one part that stands in the row, beside the name. */
 .time {
-	inset-block-start: 0.5625rem;
-	inset-inline-end: 0.625rem;
+	position: static;
+	display: block;
+	margin-block-start: 0.125rem;
 	color: var(--br-muted);
 	font-variant-numeric: tabular-nums;
 	transition: opacity 120ms var(--br-ease);
