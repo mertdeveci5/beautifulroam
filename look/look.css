@@ -3,6 +3,7 @@
 
 @import "./tokens.css";
 @import "./frame.css";
+@import "./app-window.css";
 @import "./transcript.css";
 @import "./composer.css";
 @import "./start.css";

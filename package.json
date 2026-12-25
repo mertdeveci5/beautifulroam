@@ -1,6 +1,6 @@
 {
 	"name": "mertdeveci-beautifulroam",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"type": "module",
 	"description": "A calmer Pi Roam: your sessions as a list of conversations, flat panes on a quiet frame, and colour only where something waits for you.",
 	"keywords": [

@@ -3,7 +3,7 @@
 A calmer [Pi Roam](https://pi.dev). Your sessions become a list of conversations, panes lie flat on a quiet frame, and
 colour appears only where something waits for you.
 
-![A session in Beautiful Roam: the list of conversations on the left, the agent's answer on the right](pictures/conversation.webp)
+![A session in Beautiful Roam: the list of conversations on the left, the agent's answer on the right](https://raw.githubusercontent.com/mertdeveci5/beautifulroam/pictures/conversation.webp)
 
 ## Install
 
@@ -24,26 +24,37 @@ pi-roam plugin off mertdeveci.beautifulroam
 
 | Before | With Beautiful Roam |
 | --- | --- |
-| ![Pi Roam's own list and conversation](pictures/conversation-before.webp) | ![The same session in Beautiful Roam](pictures/conversation.webp) |
+| ![Pi Roam's own list and conversation](https://raw.githubusercontent.com/mertdeveci5/beautifulroam/pictures/conversation-before.webp) | ![The same session in Beautiful Roam](https://raw.githubusercontent.com/mertdeveci5/beautifulroam/pictures/conversation.webp) |
 
-**The list reads like messages.** Every session has a face of its own, made from its id, so you find it by sight. Under
-the name stands what was said last. When an answer ends in a question, the line shows the question, because that is what
-waits for you.
+**The list reads like messages.** Every session has a face with a colour and a shape of its own, so you find it by
+sight. Under the name stands what was said last. While an agent works, a small blue light runs at its face and the line
+follows along.
 
-**Blue means something.** It marks what you can press, what is working and what is new. Everything else is ink on white.
+**Questions wait in plain sight.** When an answer ends in a question, the list shows that question in ink until you
+answer it. The start screen gathers the latest three under **Waiting for you**, so you can begin where you are needed.
+
+![The start screen, with the questions that wait under the composer](https://raw.githubusercontent.com/mertdeveci5/beautifulroam/pictures/start.webp)
+
+**Blue means something.** It marks what you can press, what is working and what is new. Everything else is ink on white,
+and the faces have every colour but blue.
 
 **Panes are cards.** Open a file, the agent's steps or a terminal beside the chat and each gets its own card. Drag the
 gap between them.
 
 **Your words stand on the page.** No bubble around them, and the lines about the agent's work are as quiet as a note.
+Copy, reply and the numbers under the composer show when you point at them, and always on a touch screen.
 
-**One mark.** A grid of dots is the start screen's mark, each session's face and the sign that an agent is working.
+**At home in the Mac app.** The window has no bar of its own: its buttons stand above the list, and the pane reaches the
+top beside them.
+
+**It weighs little.** About 20 kB on the page and nothing to download besides. While an agent works, the page does about
+as much work as without the plugin: the one thing that moves is drawn by the browser alone.
 
 It works in light and dark, on a phone, with reduced motion and reduced transparency, and in English and German.
 
 | Dark | Phone |
 | --- | --- |
-| ![An agent's steps beside the chat, in dark](pictures/dark.webp) | <img src="pictures/phone.webp" alt="The list on a phone" width="260"> |
+| ![An agent's steps beside the chat, in dark](https://raw.githubusercontent.com/mertdeveci5/beautifulroam/pictures/dark.webp) | <img src="https://raw.githubusercontent.com/mertdeveci5/beautifulroam/pictures/phone.webp" alt="The list on a phone" width="260"> |
 
 ## What it stores
 
@@ -52,16 +63,16 @@ Only someone who may read the session can read it, and it is deleted with the se
 
 ## How it is built
 
-Most of it is a stylesheet over Pi Roam's design tokens, so what Pi Roam adds next gets the same look. Four of its
+Most of it is a stylesheet over Pi Roam's design tokens, so what Pi Roam adds next gets the same look. Two of its
 components are replaced, each through its own token.
 
 | Folder | What it holds |
 | --- | --- |
 | `look/` | the tokens, and one stylesheet per part of the screen |
 | `rail/` | the list: its head, a session's line, the person at its foot |
-| `words/` | the last words: the worker that reports them, the server that keeps them |
-| `dots/` | the grid of dots, a session's face, the working sign |
-| `chrome/` | the title bar |
+| `words/` | the last words: the worker that reports them, the server that keeps them, the line a list shows |
+| `waiting/` | the questions on the start screen |
+| `faces/` | a session's face |
 
 ## Develop
 

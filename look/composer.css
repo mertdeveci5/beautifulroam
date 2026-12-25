@@ -67,3 +67,20 @@
 		color: var(--br-ink);
 	}
 }
+
+/* How full the context is shows as a bar. The numbers unfold beside it when the pointer or the keyboard comes near. */
+[data-composer-figures] :is([data-figure], [data-figure-value]) {
+	white-space: nowrap;
+	transition: opacity 150ms var(--br-ease);
+}
+
+@media (hover: hover) {
+	[data-composer-figures]:not(:hover, :focus-within, :has([data-popup-open]))
+		:is([data-figure]:not([data-figure="context"]), [data-figure-value]) {
+		inline-size: 0;
+		padding-inline: 0;
+		margin-inline: 0;
+		overflow: hidden;
+		opacity: 0;
+	}
+}

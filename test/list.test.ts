@@ -1,7 +1,8 @@
-// The plugin on the real page, in a browser: the list shows a session as a conversation, its menu still opens, and the
-// phone's drawer shows the same list. The page may log no error.
+// The plugin on the real page, in a browser: the list shows a session as a conversation, its menu still opens, the start
+// screen shows the question that waits, the Mac app's window buttons stand clear, and the phone's drawer shows the same
+// list. The page may log no error.
 //
-// One server per size of screen; its cases only read.
+// One server per size of screen. The question is answered last, so every case before it finds it waiting.
 
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
@@ -22,10 +23,25 @@ import { fauxAssistantMessage, fauxText } from "@earendil-works/pi-roam/v1/worke
 import { type PluginCopy, pluginCopy } from "./plugin-copy.ts";
 
 const LINE = "[data-coding-item-of=session] [data-beautifulroam-session]";
+const WORDS = `${LINE} [data-beautifulroam-words]`;
 const CARD = "li[data-coding-item-of=session]";
+const WAITING = "[data-beautifulroam-waiting] li a";
+
+/** The room the Mac app's window buttons take at the window's top left. */
+const BUTTONS = { width: 296, height: 52 };
+
+/** What the Mac app is to its page: a channel, on which it answers the page's `hello` with the title bar's free area. */
+const MAC_APP = `window.webkit = { messageHandlers: { piHost: { postMessage: ({ kind }) => {
+	if (kind !== "hello") return;
+	const titlebarArea = { x: ${BUTTONS.width}, y: 0, width: innerWidth - ${BUTTONS.width + 8}, height: ${BUTTONS.height} };
+	const insets = { top: 0, right: 0, bottom: 0, left: 0 };
+	const values = { insets, titlebarArea, titlebarAreaInsetRight: 8, regions: [] };
+	const detail = { kind, version: 1, sequence: 1, capabilities: [], values };
+	setTimeout(() => dispatchEvent(new CustomEvent("pi-host", { detail })));
+} } } };`;
 
 /** The coding app at `viewport`, with one session whose agent answered. */
-type App = { readonly page: OpenedPage; close(): Promise<void> };
+type App = { readonly page: OpenedPage; readonly session: TestHarness; close(): Promise<void> };
 
 async function app(viewport: Viewport): Promise<App> {
 	const plugin: PluginCopy = await pluginCopy();
@@ -36,6 +52,7 @@ async function app(viewport: Viewport): Promise<App> {
 	await page.open("/?app=pi.coding.app");
 	return {
 		page,
+		session,
 		close: async () => {
 			try {
 				await session.close(context);
@@ -57,7 +74,7 @@ describe("the list", { skip: BROWSER_SKIP }, () => {
 	it("shows a session's last words under its name", async () => {
 		const { browser } = desk.page;
 		await browser.wait(`document.querySelector("${LINE}")?.textContent.includes("Shall I release it?")`);
-		const [name, words] = [await browser.box("[data-coding-row-name]"), await browser.box(`${LINE} > :nth-child(3)`)];
+		const [name, words] = [await browser.box("[data-coding-row-name]"), await browser.box(WORDS)];
 		assert.ok(words.y >= name.y + name.height - 4, "the words stand under the name");
 	});
 
@@ -73,7 +90,7 @@ describe("the list", { skip: BROWSER_SKIP }, () => {
 
 	it("opens the session where the card is pressed, also on its last words", async () => {
 		const { browser } = desk.page;
-		const words = await browser.box(`${LINE} > :nth-child(3)`);
+		const words = await browser.box(WORDS);
 		for (const type of ["mousePressed", "mouseReleased"])
 			await browser.call("Input.dispatchMouseEvent", {
 				type,
@@ -83,6 +100,36 @@ describe("the list", { skip: BROWSER_SKIP }, () => {
 				clickCount: 1,
 			});
 		await browser.wait(`document.querySelector("${CARD} [data-coding-row][data-active]") !== null`);
+	});
+
+	it("leaves the window's buttons clear in the Mac app, with the pane beside them", async () => {
+		const { page } = desk;
+		const added = await page.browser.call("Page.addScriptToEvaluateOnNewDocument", { source: MAC_APP });
+		try {
+			await page.open("/?app=pi.coding.app");
+			await page.browser.wait(`document.querySelector("[data-top-bar=desktop]") !== null`);
+			await page.browser.wait(`document.querySelector("${WORDS}") !== null`);
+			const search = await page.browser.box("[data-command-menu-button]");
+			const pane = await page.browser.box("[data-coding-app] > main");
+			assert.ok(search.y >= BUTTONS.height, `Search starts ${search.y}px down, under the buttons`);
+			assert.ok(pane.x >= BUTTONS.width, `the pane starts ${pane.x}px in, under the buttons`);
+			assert.ok(pane.y < BUTTONS.height, "the pane reaches up beside the buttons");
+		} finally {
+			await page.browser.call("Page.removeScriptToEvaluateOnNewDocument", added as { identifier: string });
+		}
+	});
+
+	it("shows the question on the start screen until it is answered", async () => {
+		const { page, session } = desk;
+		await page.open("/?app=pi.coding.app");
+		await page.browser.wait(`document.querySelector("${WAITING}")?.textContent.includes("Shall I release it?")`);
+		await page.browser.click(WAITING);
+		await page.browser.wait(`document.querySelector("${CARD} [data-coding-row][data-active]") !== null`);
+		session.respond([fauxAssistantMessage([fauxText("Released.")])]);
+		await session.ask("Yes, release it.", context);
+		await page.open("/?app=pi.coding.app");
+		await page.browser.wait(`document.querySelector("${WORDS}")?.textContent === "Released."`);
+		await page.browser.wait(`document.querySelector("${WAITING}") === null`);
 	});
 
 	it("logs no error", async () => {
@@ -98,14 +145,17 @@ describe("the phone's drawer", { skip: BROWSER_SKIP }, () => {
 	});
 	after(() => phone?.close());
 
-	it("shows the same list, its words clear of the menu", async () => {
+	it("shows the same list, each menu beside its words", async () => {
 		const { browser } = phone.page;
 		await browser.click("[data-coding-rail-open]");
 		await browser.wait(`document.querySelector("${CARD} [data-coding-more]") !== null`);
-		// Both edges in one read: the drawer is still sliding in, and they move together.
-		const room = await browser.evaluate<number>(`
-			document.querySelector("${CARD} [data-coding-more] svg").getBoundingClientRect().left -
-			document.querySelector("${LINE} > :nth-child(3)").getBoundingClientRect().right`);
+		// All edges in one read: the drawer is still sliding in, and they move together.
+		const { room, below } = await browser.evaluate<{ room: number; below: number }>(`(() => {
+			const menu = document.querySelector("${CARD} [data-coding-more] svg").getBoundingClientRect();
+			const words = document.querySelector("${WORDS}").getBoundingClientRect();
+			return { room: menu.left - words.right, below: menu.top - words.bottom };
+		})()`);
 		assert.ok(room >= 0, `the words run ${-room}px under the menu`);
+		assert.ok(below < 0, `the menu stands ${below}px below the words`);
 	});
 });

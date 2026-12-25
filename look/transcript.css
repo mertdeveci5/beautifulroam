@@ -69,6 +69,11 @@
 	font-weight: 500;
 }
 
+/* The lines of one turn stand close, as one telling: work, a note, more work, the answer. */
+[data-row-key^="act:"] [data-transcript-activity] {
+	--semantic-dimension-size-large: 1.75rem;
+}
+
 /* Work is one quiet line, underlined with dots because it opens. How long it took shows when the pointer asks. */
 [data-transcript-activity]::before {
 	content: none;
@@ -95,6 +100,19 @@
 	}
 
 	[data-transcript-activity]:is(:hover, :focus-visible, [aria-expanded="true"]) > :last-child {
+		opacity: 1;
+	}
+}
+
+/* What can be done with an answer, and when it came, show when the pointer is on it. */
+@media (hover: hover) {
+	[data-transcript-answer-foot] {
+		opacity: 0;
+		transition: opacity 120ms var(--br-ease);
+	}
+
+	[data-row-key]:is(:hover, :focus-within) [data-transcript-answer-foot],
+	[data-transcript-answer-foot]:has([data-popup-open]) {
 		opacity: 1;
 	}
 }

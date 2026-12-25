@@ -1,19 +1,26 @@
 /* Home: the same frame, with what is on it raised. */
 
-:root:has([data-home-app]) :is([data-frame], [data-frame] > main) {
-	background: var(--br-frame);
+[data-frame]:has([data-home-app]) {
+	--br-bar: transparent;
+
+	&,
+	> main {
+		background: var(--br-frame);
+	}
 }
 
-:root [data-top-bar="desktop"] {
+:root [data-title-bar] {
 	border-color: transparent;
-}
-
-:root:has([data-home-app]) [data-top-bar="desktop"] {
-	background: transparent;
+	background: var(--br-bar, var(--br-pane));
 }
 
 [data-top-bar="desktop"] [data-account] {
 	color: var(--br-ink);
+}
+
+/* Beside the list the person already stands at its foot. */
+[data-title-bar]:not([data-top-bar="phone"]):has(+ main > * > [data-coding-app]) [data-account] {
+	display: none;
 }
 
 [data-home-app] [data-app-tile] {

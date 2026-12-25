@@ -1,0 +1,85 @@
+/* The questions that wait (waiting-questions.tsx), as wide as the composer above them. */
+
+.waiting {
+	flex: 0 0 100%;
+	min-inline-size: 0;
+	margin-block-start: 1.5rem;
+}
+
+/* No question, no heading. */
+.waiting:not(:has(li)) {
+	display: none;
+}
+
+.heading {
+	margin: 0 0 0.375rem;
+	color: var(--br-muted);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+	margin: 0 -0.625rem;
+	padding: 0;
+	list-style: none;
+}
+
+/* Three are a start; the list beside them has the rest. */
+.list > :nth-child(n + 4) {
+	display: none;
+}
+
+.question {
+	display: grid;
+	grid-template: "face name time" auto "face words words" 1fr / auto minmax(0, 1fr) auto;
+	gap: 0.0625rem 0.75rem;
+	padding: 0.625rem;
+	border-radius: var(--br-radius-box);
+	color: var(--br-ink);
+	font: var(--semantic-typography-ui-primary);
+	text-decoration: none;
+	transition: background-color 120ms var(--br-ease);
+}
+
+.question:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+}
+
+@media (hover: hover) {
+	.question:hover {
+		background: var(--br-wash);
+	}
+}
+
+.face {
+	grid-area: face;
+}
+
+/* The session is the caption, the question is what is read. */
+.name {
+	grid-area: name;
+	overflow: hidden;
+	color: var(--br-muted);
+	font: var(--semantic-typography-ui-tertiary);
+	line-height: 1.25rem;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.time {
+	grid-area: time;
+	color: var(--br-muted);
+	font: var(--semantic-typography-ui-tertiary);
+	line-height: 1.25rem;
+}
+
+.words {
+	grid-area: words;
+	display: -webkit-box;
+	overflow: hidden;
+	text-wrap: pretty;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}

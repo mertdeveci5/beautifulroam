@@ -1,73 +1,118 @@
-/* A session's line (session-line.tsx). It stands in the last cell of Pi Roam's row and lays itself out over the whole
- * row, whose box is the nearest positioned one. The row's link lies under it, so a press anywhere opens the session. */
+/* A session's line (session-line.tsx). Its parts are cells of Pi Roam's row, which conversation-rail.module.css lays out:
+ * the face, the name with the time after it, and the words under both. The row's link covers them all, so a press
+ * anywhere opens the session. */
 
 .line {
-	--end: var(--line-end, 0.625rem);
-
+	display: contents;
 	font: var(--semantic-typography-ui-tertiary);
 }
 
-.line > * {
-	position: absolute;
-	pointer-events: none;
-}
-
 .face {
-	inset-block-start: 0.5rem;
-	inset-inline-start: 0.5rem;
-	display: grid;
-	place-items: center;
-	inline-size: var(--face);
-	block-size: var(--face);
-	border-radius: 0.625rem;
-	background: var(--br-raised);
-	box-shadow: var(--br-raised-shadow);
-	color: var(--br-face);
-	transition: color 200ms var(--br-ease);
+	grid-area: face;
+	align-self: start;
+	margin-inline-end: 0.625rem;
 }
 
-.face > svg {
-	inline-size: 1.375rem;
-	block-size: 1.375rem;
-}
-
-/* The one part that stands in the row, beside the name. */
 .time {
-	position: static;
-	display: block;
-	margin-block-start: 0.125rem;
+	grid-area: time;
+	align-self: center;
+	justify-self: end;
+	margin-inline-start: 0.625rem;
 	color: var(--br-muted);
 	font-variant-numeric: tabular-nums;
 	transition: opacity 120ms var(--br-ease);
 }
 
 .words {
-	inset-block-start: 1.6875rem;
-	inset-inline: calc(var(--face) + 1.125rem) var(--end);
+	grid-area: words;
 	overflow: hidden;
 	color: var(--br-muted);
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
-.dot {
-	inset-block-start: 1.9375rem;
-	inset-inline-end: calc(var(--end) + 0.0625rem);
-	inline-size: 0.5rem;
-	block-size: 0.5rem;
-	border-radius: 50%;
-	background: var(--br-blue-fill);
+.words[data-new] {
+	animation: arrive 250ms var(--br-ease) backwards;
 }
 
-.line[data-beautifulroam-session="working"] :is(.face, .words) {
-	color: var(--br-blue);
+@keyframes arrive {
+	from {
+		opacity: 0;
+		translate: 0 0.25rem;
+	}
+}
+
+/* A question is read whole, in ink, until it is answered. */
+.line[data-beautifulroam-asks] .words {
+	display: -webkit-box;
+	color: var(--br-ink);
+	text-wrap: pretty;
+	white-space: normal;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
 }
 
 .line[data-beautifulroam-session="unread"] .words {
-	inset-inline-end: calc(var(--end) + 1rem);
+	margin-inline-end: 1rem;
 	color: var(--br-ink);
 }
 
 .line[data-beautifulroam-session="failed"] .words {
 	color: var(--semantic-color-text-negative);
+}
+
+.dot {
+	grid-area: words;
+	align-self: start;
+	justify-self: end;
+	inline-size: 0.5rem;
+	block-size: 0.5rem;
+	margin-block-start: 0.25rem;
+	border-radius: 50%;
+	background: var(--br-blue-fill);
+}
+
+/* At work a light turns behind a sheet of dots at the face's corner, parted from it by a ring of what lies behind the
+ * row. Only its angle moves, which the browser does by itself: a list of working sessions costs the page nothing. */
+.light {
+	position: relative;
+	grid-area: face;
+	place-self: end;
+	overflow: hidden;
+	inline-size: 1.125rem;
+	block-size: 1.125rem;
+	margin: 0 0.375rem -0.25rem 0;
+	border-radius: 50%;
+	background: color-mix(in oklab, var(--br-blue-fill), white 25%);
+	box-shadow: 0 0 0 2px var(--behind);
+}
+
+.light::before,
+.light::after {
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	content: "";
+}
+
+.light::before {
+	background: conic-gradient(transparent 25%, white);
+	animation: turn 1500ms linear infinite;
+}
+
+.light::after {
+	background: radial-gradient(circle closest-side, transparent 60%, var(--br-blue-fill) 75%) 0 0 / 20% 20%;
+}
+
+@keyframes turn {
+	to {
+		rotate: 1turn;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.words[data-new],
+	.light::before {
+		animation: none;
+	}
 }

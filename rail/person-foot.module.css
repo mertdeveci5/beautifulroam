@@ -63,6 +63,7 @@
 .inbox {
 	position: relative;
 	display: inline-flex;
+	color: var(--br-muted);
 }
 
 .waiting {

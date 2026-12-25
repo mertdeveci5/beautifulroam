@@ -13,7 +13,6 @@
 	--br-well-hover: light-dark(oklch(0.141 0.005 286 / 0.08), oklch(0.965 0.005 286 / 0.1));
 	--br-wash: light-dark(oklch(0 0 0 / 0.045), oklch(1 0 0 / 0.06));
 	--br-glass: light-dark(oklch(0.995 0.002 264 / 0.82), oklch(0.3 0 0 / 0.86));
-	--br-sheet: light-dark(oklch(0.99 0.001 264 / 0.94), oklch(0.245 0 0 / 0.95));
 
 	/* The inks. Blue is for what can be acted on and what waits for you, nothing else. */
 	--br-ink: light-dark(oklch(0.141 0.005 286), oklch(0.95 0 0));

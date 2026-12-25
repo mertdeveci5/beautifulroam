@@ -30,10 +30,19 @@
 	font: var(--semantic-typography-ui-tertiary);
 }
 
-/* A sheet holds a whole task, so its glass is nearly solid and its corners are the window's. */
+/* A sheet holds a whole task: nothing shows through it, and its corners are the window's. */
 [data-base-ui-portal] > [role="dialog"][data-base-ui-focusable] {
 	border-radius: var(--br-radius-pane);
-	background: var(--br-sheet);
+	background: var(--br-raised);
+	backdrop-filter: none;
+}
+
+/* The phone's drawer is the list, so it is the frame the list lies on. */
+[data-base-ui-portal] [data-coding-drawer][data-base-ui-focusable] {
+	--semantic-color-background-canvas: var(--br-frame);
+
+	background: var(--br-frame);
+	backdrop-filter: none;
 }
 
 /* The command menu: a list to read down, not a stack of buttons. */

@@ -1,0 +1,57 @@
+/* The Mac and Windows apps keep a title bar of their own over the coding app, with the window's buttons in it. Here the
+ * window has no bar: its buttons stand on the frame above the list, and the pane reaches the top of the window beside
+ * them. In a browser Pi Roam already lays the bar over the app (its `row` form), so none of this applies. */
+
+@media (width >= 48rem) {
+	[data-frame] {
+		--br-window-bar: max(2.75rem, var(--titlebar-area-height, 0px));
+	}
+
+	[data-frame] > [data-top-bar="desktop"]:has(+ main > * > [data-coding-app="desktop"]) {
+		--app-region: initial;
+		--title-row-block-size: var(--br-window-bar);
+
+		position: absolute;
+		inset-block-start: var(--titlebar-area-y, 0px);
+		inset-inline: 0;
+		block-size: var(--br-window-bar);
+		min-block-size: 0;
+		margin: 0;
+		background: transparent;
+		pointer-events: none;
+
+		> [data-title-bar-slot] {
+			pointer-events: auto;
+		}
+
+		/* The folded list no longer says which session this is, so the bar does. */
+		[data-title-bar-slot="title"] h1 {
+			font: var(--semantic-typography-ui-primary);
+		}
+	}
+
+	[data-top-bar="desktop"] + main [data-coding-app="desktop"] {
+		/* The room for the window's buttons: Pi Roam's own spacers take this height, and the window drags from them. */
+		--title-row-block-size: var(--br-window-bar);
+
+		[data-coding-sidebar]:not([data-collapsed]) {
+			min-inline-size: calc(var(--titlebar-area-x, 0px) + 0.5rem);
+		}
+
+		/* Tabs stand level with the window's buttons, and the window drags from what they leave free. */
+		[data-pane-tabs] {
+			--app-region: drag;
+
+			block-size: calc(var(--br-window-bar) - 2 * var(--br-gap));
+		}
+	}
+
+	/* The folded list is narrower than the window's buttons, and a notice in the bar would cover the pane's own: the pane
+	 * starts below them then. */
+	[data-top-bar="desktop"]:has([data-plugins-link], [data-connection]) + main [data-coding-app="desktop"] > main,
+	[data-top-bar="desktop"] + main [data-coding-app="desktop"] > [data-coding-sidebar][data-collapsed] ~ main {
+		--title-row-block-size: 0px;
+
+		margin-block-start: var(--br-window-bar);
+	}
+}

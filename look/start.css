@@ -1,5 +1,4 @@
-/* The start screen: a grid of dots at rest, a quiet question, and the composer. The grid is drawn over Pi Roam's own mark,
- * as strong in the middle as a working one is at the end of its turn (dots/dot-grid.tsx). */
+/* The start screen: a grid of dots, a quiet question, and the composer. The grid is drawn over Pi Roam's own mark. */
 
 [data-coding-start-composer] > :first-child > svg {
 	inline-size: 2.5rem;

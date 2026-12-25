@@ -4,15 +4,6 @@
 	background: var(--br-pane);
 }
 
-:root [data-top-bar="phone"] {
-	border-color: transparent;
-	background: var(--br-pane);
-}
-
-:root:has([data-home-app]) [data-top-bar="phone"] {
-	background: transparent;
-}
-
 [data-coding-app="phone"] [data-coding-strip] {
 	--tab-edge: transparent;
 

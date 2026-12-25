@@ -5,9 +5,14 @@
 }
 
 [data-coding-app] [data-coding-sidebar] {
+	/* What scrolls fades into the canvas it lies on, which is the frame here. */
+	--semantic-color-background-canvas: var(--br-frame);
+
 	border: 0;
 	background: transparent;
 	padding-block-end: 0.75rem;
+	/* The pane's hairline lies one pixel outside it, and the fade would paint over it. */
+	padding-inline-end: 1px;
 }
 
 /* Folded, it is a slim column of the same grey. Pi Roam continues the tab strip over it there: this pane's stops. */
@@ -39,7 +44,7 @@
 
 /* The title and its actions stand in the pane's bar, so they go down with it. */
 @media (width >= 48rem) {
-	:root:has([data-coding-app="desktop"]) [data-top-bar="row"] {
+	:root [data-top-bar="row"]:has(+ main > * > [data-coding-app]) {
 		translate: 0 var(--br-gap);
 	}
 }
