@@ -1,0 +1,42 @@
+/* The start screen: a grid of dots at rest, a quiet question, and the composer. The grid is drawn over Pi Roam's own mark,
+ * as strong in the middle as a working one is at the end of its turn (dots/dot-grid.tsx). */
+
+[data-coding-start-composer] > :first-child > svg {
+	inline-size: 2.5rem;
+	block-size: 2.5rem;
+	background: radial-gradient(circle, var(--br-ink) 20%, var(--br-muted) 45%, transparent 90%);
+	mask: radial-gradient(circle, black 1.25px, transparent 1.75px) 0 0 / 0.5rem 0.5rem;
+}
+
+[data-coding-start-composer] > :first-child > svg > * {
+	display: none;
+}
+
+[data-coding-start-composer] h2 {
+	margin-block-start: 0.375rem;
+	font: var(--semantic-typography-ui-lead);
+	font-size: 1rem;
+	font-weight: 500;
+}
+
+[data-coding-start-places] {
+	color: var(--br-muted);
+}
+
+/* The tour is an offer, not a call: a quiet link under the composer. */
+[data-composer-below] [data-onboarding-show-around] {
+	border: 0;
+	background: none;
+	color: var(--br-muted);
+	font: var(--semantic-typography-ui-primary);
+}
+
+[data-composer-below] [data-onboarding-show-around] > svg {
+	display: none;
+}
+
+@media (hover: hover) {
+	[data-composer-below] [data-onboarding-show-around]:hover {
+		color: var(--br-ink);
+	}
+}

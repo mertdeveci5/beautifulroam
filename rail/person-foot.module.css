@@ -1,0 +1,82 @@
+/* The rail's foot (person-foot.tsx). */
+
+.foot {
+	display: flex;
+	align-items: center;
+	gap: 0.125rem;
+	padding: 0.5rem 0.5rem 0;
+}
+
+.foot[data-collapsed] {
+	flex-direction: column;
+	gap: 0.375rem;
+}
+
+.person {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 0.5rem;
+	min-inline-size: 0;
+	padding: 0.25rem 0.5rem 0.25rem 0.25rem;
+	border: 0;
+	border-radius: var(--br-radius-control);
+	background: none;
+	color: var(--br-ink);
+	font: var(--semantic-typography-ui-primary);
+	text-align: start;
+	cursor: default;
+}
+
+.foot[data-collapsed] .person {
+	flex: none;
+	padding: 0.25rem;
+}
+
+.person:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+}
+
+.person[data-popup-open] {
+	background: var(--br-well);
+}
+
+@media (hover: hover) {
+	.person:hover {
+		background: var(--br-wash);
+	}
+}
+
+.name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.collapse {
+	inline-size: 1.75rem;
+	block-size: 1.75rem;
+	margin: 0;
+	color: var(--br-muted);
+}
+
+.inbox {
+	position: relative;
+	display: inline-flex;
+}
+
+.waiting {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-end: 0;
+	inline-size: 0.4375rem;
+	block-size: 0.4375rem;
+	border-radius: 50%;
+	background: var(--br-blue-fill);
+	box-shadow: 0 0 0 2px var(--br-frame);
+}
+
+/* A choice not taken keeps its mark's room, so the words line up. */
+.unchecked {
+	visibility: hidden;
+}

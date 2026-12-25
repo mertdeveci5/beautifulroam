@@ -1,0 +1,41 @@
+/* The dot grid (dot-grid.tsx). It takes the colour of the text around it. */
+
+.grid {
+	display: block;
+	flex: none;
+	fill: currentColor;
+}
+
+.grid[data-working] > circle {
+	animation: turn 1770ms linear infinite backwards;
+	animation-delay: calc(var(--turn) * 71ms);
+}
+
+@keyframes turn {
+	0%,
+	100% {
+		opacity: 0.12;
+	}
+
+	8% {
+		opacity: 1;
+	}
+
+	16% {
+		opacity: 0.64;
+	}
+
+	24% {
+		opacity: 0.44;
+	}
+
+	40% {
+		opacity: 0.16;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.grid[data-working] > circle {
+		animation: none;
+	}
+}

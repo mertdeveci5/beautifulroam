@@ -1,0 +1,250 @@
+/* The rail (conversation-rail.tsx), and Pi Roam's rows in it. A session is a card of two lines with its face; a place
+ * is the small heading over its sessions. Pi Roam's rows are told by their `data-coding-` attributes: `line` below is
+ * the one element that holds a row's link. */
+
+.rail {
+	--face: 2.25rem;
+
+	display: flex;
+	flex-direction: column;
+	gap: 0.875rem;
+	padding: 0.375rem 0.5rem 0.75rem;
+}
+
+.head {
+	display: flex;
+	align-items: center;
+	gap: 0.375rem;
+}
+
+.actions {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 0.125rem;
+	min-inline-size: 0;
+}
+
+/* Search is a well to type in, though a press opens the command menu. */
+.actions > button {
+	justify-content: flex-start;
+	gap: 0.5rem;
+	block-size: 2rem;
+	padding-inline: 0.625rem;
+	border-radius: var(--br-radius-control);
+	background: var(--br-well);
+	color: var(--br-muted);
+	font: var(--semantic-typography-ui-primary);
+}
+
+.actions > button svg {
+	inline-size: 1rem;
+	block-size: 1rem;
+	color: var(--br-muted);
+}
+
+@media (hover: hover) {
+	.actions > button:hover {
+		background: var(--br-well-hover);
+	}
+}
+
+.new {
+	inline-size: 2rem;
+	block-size: 2rem;
+	border-radius: 50%;
+	background: var(--br-raised);
+	box-shadow: var(--br-raised-shadow);
+}
+
+@media (hover: hover) {
+	.new:hover {
+		background: var(--br-raised-hover);
+	}
+}
+
+.body {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+}
+
+.section:empty {
+	display: none;
+}
+
+.title {
+	margin: 0;
+	padding-inline: 0.5rem;
+	color: var(--br-muted);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.rail ul {
+	gap: 0.125rem;
+}
+
+.rail li + [data-coding-item-of="place"] {
+	margin-block-start: 0.75rem;
+}
+
+/* A place: its name, then its fold where the pointer finds it, or always once it is folded. */
+.rail [data-coding-item-of="place"] > :has(> [data-coding-row]) {
+	--rail-row-start: 0.5rem;
+
+	display: flex;
+	gap: 0.125rem;
+	min-block-size: 1.75rem;
+	padding-inline-end: 0.375rem;
+	border-radius: var(--br-radius-control);
+}
+
+.rail [data-coding-item-of="place"] > :has(> [data-coding-row]) > * {
+	order: 2;
+}
+
+.rail [data-coding-item-of="place"] > * > [data-coding-row] {
+	order: 0;
+	color: var(--br-muted);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.rail [data-coding-item-of="place"] > * > [data-coding-row][data-active] {
+	color: var(--br-ink);
+}
+
+.rail [data-coding-item-of="place"] > * > [data-coding-fold] {
+	order: 1;
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	opacity: 0;
+	transition: opacity 120ms var(--br-ease);
+}
+
+.rail [data-coding-item-of="place"] > :hover > [data-coding-fold],
+.rail [data-coding-item-of="place"] > * > [data-coding-fold]:is(:focus-visible, [aria-expanded="false"]) {
+	opacity: 1;
+}
+
+.rail [data-coding-item-of="place"] > * > [data-coding-fold] > * {
+	display: none;
+}
+
+.rail [data-coding-item-of="place"] > * > [data-coding-fold] > :last-child {
+	display: inline-flex;
+	inline-size: 1rem;
+	block-size: 1rem;
+}
+
+/* An empty place has a still icon for its lead: the heading needs none. */
+.rail [data-coding-item-of="place"]
+	> :has(> [data-coding-row])
+	> :first-child:not([data-coding-fold], [data-coding-row]) {
+	display: none;
+}
+
+.rail [data-coding-item-of="place"] > :has(> [data-coding-row]) > :last-child {
+	margin-inline-start: auto;
+}
+
+/* A place inside a place steps in, so its heading reads as a part of the one above. */
+.rail [data-coding-level] [data-coding-level] [data-coding-item-of="place"] {
+	padding-inline-start: 0.75rem;
+}
+
+@media (hover: none) {
+	.rail [data-coding-item-of="place"] > * > [data-coding-fold] {
+		opacity: 1;
+	}
+}
+
+/* A session. Its last cell holds the line that draws the card, so it stays in view where Pi Roam would swap it for the
+ * row's menu; the menu takes the time's place instead. */
+.rail :has(> [data-coding-row]):has([data-beautifulroam-session]) {
+	display: block;
+	min-block-size: 3.25rem;
+	padding: 0.4375rem 0.625rem 0.4375rem calc(var(--face) + 1.125rem);
+	border-radius: 0.75rem;
+	transition: background-color 120ms var(--br-ease);
+}
+
+.rail :has(> [data-coding-row][data-active]):has([data-beautifulroam-session]) {
+	background: var(--br-raised);
+	box-shadow: var(--br-raised-shadow);
+}
+
+.rail :has([data-beautifulroam-session]) > [data-coding-row] {
+	display: block;
+	max-inline-size: calc(100% - 2.25rem);
+	color: var(--br-ink);
+	line-height: 1.25rem;
+}
+
+.rail :has(> [data-coding-row]):has([data-beautifulroam-session]) > :last-child {
+	display: block;
+	block-size: 0;
+}
+
+.rail :has(> [data-beautifulroam-session]) {
+	overflow: visible;
+	/* biome-ignore lint/complexity/noImportantStyles: Pi Roam hides this cell on hover with a selector of five classes. */
+	opacity: 1 !important;
+}
+
+/* biome-ignore lint/style/noDescendingSpecificity: a session's cell, which no rule above for a place matches. */
+.rail :has(> [data-beautifulroam-session]) + * {
+	position: absolute;
+	inset-block-start: 0.3125rem;
+	inset-inline-end: 0.375rem;
+}
+
+@media (hover: hover) and (width >= 48rem) {
+	.rail
+		:is(:hover, :has(:focus-visible), [data-popup-open], :has([data-popup-open]))
+		> *
+		> *
+		> *
+		> *
+		> [data-beautifulroam-time] {
+		opacity: 0;
+	}
+}
+
+/* Where nothing hovers, Pi Roam keeps the menu in the row: it stands at the end of the words, and they make room. */
+.rail :has(> [data-coding-more]):has([data-beautifulroam-session]) {
+	--line-end: 2.375rem;
+}
+
+.rail :has([data-beautifulroam-session]) > [data-coding-more] {
+	position: absolute;
+	inset-block-end: -0.1875rem;
+	inset-inline-end: -0.25rem;
+	color: var(--br-muted);
+}
+
+/* The archive's fold: the quietest row. */
+.rail [data-coding-archive-fold] {
+	min-block-size: 1.75rem;
+	padding-inline: 0.5rem 0.375rem;
+	color: var(--br-muted);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.rail [data-coding-archive-fold] > :first-child {
+	display: none;
+}
+
+.rail [data-coding-archive-fold] :is(svg, span:has(> svg)) {
+	inline-size: 1rem;
+	block-size: 1rem;
+}
+
+.rail [data-coding-archive-fold]:has(> :first-child) {
+	grid-template-columns: minmax(0, 1fr) auto;
+}

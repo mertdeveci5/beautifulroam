@@ -1,0 +1,69 @@
+/* The composer: one raised box on the pane, its button round, its footer quiet. */
+
+[data-composer] [data-composer-field] {
+	--composer-radius: var(--br-radius-box);
+	--composer-padding: 0.5rem;
+
+	/* Over the fade Pi Roam lays above the composer, which would cover its edge. */
+	z-index: 4;
+	border-color: transparent;
+	border-radius: var(--br-radius-box);
+	background: var(--br-raised);
+	box-shadow: var(--br-raised-shadow);
+	transition: box-shadow 150ms var(--br-ease);
+}
+
+[data-composer] [data-composer-field]:hover {
+	background: var(--br-raised);
+}
+
+[data-composer] [data-composer-field]:focus-within {
+	box-shadow:
+		var(--br-raised-shadow),
+		0 0 0 3px oklch(0.67 0.19 263 / 0.16);
+}
+
+[data-composer] [data-composer-send] {
+	border-radius: 50%;
+	color: oklch(1 0 0);
+	isolation: isolate;
+}
+
+[data-composer] [data-composer-send]::before {
+	border-radius: 50%;
+	background: linear-gradient(180deg, oklch(0.67 0.19 263), oklch(0.59 0.25 263));
+	box-shadow: var(--br-action-shadow);
+	inset: 0;
+	inline-size: auto;
+	block-size: auto;
+}
+
+/* Nothing to send: the button waits in grey. */
+[data-composer] [data-composer-send][data-disabled] {
+	color: var(--br-muted);
+	opacity: 1;
+}
+
+[data-composer] [data-composer-send][data-disabled]::before {
+	background: var(--br-well);
+	box-shadow: none;
+}
+
+[data-composer] [data-composer-send] > svg {
+	inline-size: 1rem;
+	block-size: 1rem;
+}
+
+[data-composer] [data-composer-footer] {
+	color: var(--br-muted);
+}
+
+[data-composer] [data-composer-footer] button {
+	color: var(--br-muted);
+}
+
+@media (hover: hover) {
+	[data-composer] [data-composer-footer] button:hover {
+		color: var(--br-ink);
+	}
+}

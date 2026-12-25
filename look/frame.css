@@ -1,0 +1,158 @@
+/* The frame: the coding app's list lies straight on a quiet grey, and the main area is one pane on it. */
+
+[data-coding-app="desktop"] {
+	background: var(--br-frame);
+}
+
+[data-coding-app] [data-coding-sidebar] {
+	border: 0;
+	background: transparent;
+	padding-block-end: 0.75rem;
+}
+
+/* Folded, it is a slim column of the same grey. Pi Roam continues the tab strip over it there: this pane's stops. */
+[data-coding-app] aside[data-coding-sidebar][data-collapsed]:not(:empty) {
+	background: transparent;
+	border-image: none;
+}
+
+/* The line between the two goes: the pane's own edge is there. The grip stays, and shows when it is used. */
+[data-coding-app] [data-coding-splitter] {
+	background: transparent;
+}
+
+[data-coding-app] [data-coding-splitter]:is(:hover, :focus-visible) {
+	background:
+		linear-gradient(var(--semantic-color-focus-ring), var(--semantic-color-focus-ring)) center / 2px 2.5rem no-repeat;
+}
+
+@media (width >= 48rem) {
+	[data-coding-app="desktop"] > main {
+		margin: var(--br-gap);
+		margin-inline-start: 0;
+		border-radius: var(--br-radius-pane);
+		background: var(--br-pane);
+		box-shadow: var(--br-pane-shadow);
+		overflow: clip;
+	}
+}
+
+/* The title and its actions stand in the pane's bar, so they go down with it. */
+@media (width >= 48rem) {
+	:root:has([data-coding-app="desktop"]) [data-top-bar="row"] {
+		translate: 0 var(--br-gap);
+	}
+}
+
+[data-coding-app="desktop"] > main > * > [data-coding-title-row] {
+	border-color: transparent;
+}
+
+/* Tabs: one alone is only a title, more are a row of quiet words, the shown one in a well. What scrolls under them
+ * fades out instead of meeting a line. */
+[data-pane-layout] [data-pane-tabs] {
+	--tab-edge: transparent;
+
+	z-index: 1;
+	background: transparent;
+}
+
+[data-pane-layout] [data-pane-tabs] > :first-child {
+	margin-inline-start: 0.5rem;
+}
+
+[data-pane-layout] [data-pane-tabs]::after {
+	inset-block: 100% auto;
+	block-size: 1rem;
+	border: 0;
+	background: linear-gradient(var(--br-pane), transparent);
+}
+
+[data-pane-layout] [data-pane-tab] {
+	align-self: center;
+	min-inline-size: 0;
+	block-size: 1.75rem;
+	border-radius: var(--br-radius-control);
+	background: transparent;
+	color: var(--br-muted);
+}
+
+[data-pane-layout] [data-pane-tab]::before {
+	content: none;
+}
+
+[data-pane-layout] [data-pane-tab][data-active] {
+	background: transparent;
+	color: var(--br-ink);
+}
+
+[data-pane-layout] [data-pane-tab]:not(:only-child)[data-active] {
+	background: var(--br-well);
+}
+
+[data-pane-layout] [data-pane-tab] > button {
+	padding-inline: 0.625rem;
+	border-radius: inherit;
+}
+
+[data-pane-layout] [data-pane-tabs] [role="tablist"] {
+	align-items: center;
+	gap: 0.125rem;
+}
+
+/* Panes side by side are each a card of their own, the frame showing between them. The first row's tabs stand above
+ * their pane, in the window's title row, so its card starts that much higher. */
+@media (width >= 48rem) {
+	[data-coding-app="desktop"] > main:has([data-pane-divider]) {
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		overflow: visible;
+	}
+
+	[data-share]:has(> [data-pane-group]) {
+		position: relative;
+		isolation: isolate;
+	}
+
+	[data-share]:has(> [data-pane-group])::before {
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		border-radius: var(--br-radius-pane);
+		background: var(--br-pane);
+		box-shadow: var(--br-pane-shadow);
+		content: "";
+	}
+
+	[data-title-row="up"] [data-share][data-top-band]:has(> [data-pane-group])::before {
+		inset-block-start: calc(-1 * var(--title-row-block-size, 0px));
+	}
+
+	[data-share] > [data-pane-group] > [data-pane-body] {
+		border-end-start-radius: var(--br-radius-pane);
+		border-end-end-radius: var(--br-radius-pane);
+	}
+
+	[data-pane-layout] [data-pane-divider] {
+		background: transparent;
+	}
+
+	[data-pane-layout] [data-pane-divider][data-direction="row"] {
+		inline-size: var(--br-gap);
+	}
+
+	[data-pane-layout] [data-pane-divider][data-direction="column"] {
+		block-size: var(--br-gap);
+	}
+
+	[data-pane-layout] [data-pane-divider]:is(:hover, :focus-visible) {
+		background:
+			linear-gradient(var(--semantic-color-focus-ring), var(--semantic-color-focus-ring)) center / 2px 2.5rem
+			no-repeat;
+	}
+
+	[data-pane-layout] [data-pane-divider][data-direction="column"]:is(:hover, :focus-visible) {
+		background-size: 2.5rem 2px;
+	}
+}

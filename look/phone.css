@@ -1,0 +1,49 @@
+/* A phone shows one pane, so the pane is the page: no frame around it, and no lines between its bars. */
+
+[data-coding-app="phone"] {
+	background: var(--br-pane);
+}
+
+:root [data-top-bar="phone"] {
+	border-color: transparent;
+	background: var(--br-pane);
+}
+
+:root:has([data-home-app]) [data-top-bar="phone"] {
+	background: transparent;
+}
+
+[data-coding-app="phone"] [data-coding-strip] {
+	--tab-edge: transparent;
+
+	border-color: transparent;
+	background: var(--br-pane);
+}
+
+[data-coding-app="phone"] [data-coding-strip]::after,
+[data-coding-app="phone"] [data-coding-chip]::before {
+	content: none;
+}
+
+[data-coding-app="phone"] [data-coding-strip] [role="tablist"] {
+	align-items: center;
+	gap: 0.125rem;
+	padding-inline-start: 0.5rem;
+}
+
+[data-coding-app="phone"] [data-coding-chip] {
+	block-size: 1.75rem;
+	border: 0;
+	border-radius: var(--br-radius-control);
+	background: transparent;
+	color: var(--br-muted);
+}
+
+[data-coding-app="phone"] [data-coding-chip][data-active] {
+	background: transparent;
+	color: var(--br-ink);
+}
+
+[data-coding-app="phone"] [data-coding-strip]:has([data-coding-strip-views] > *) [data-coding-chip][data-active] {
+	background: var(--br-well);
+}

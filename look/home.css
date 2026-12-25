@@ -1,0 +1,55 @@
+/* Home: the same frame, with what is on it raised. */
+
+:root:has([data-home-app]) :is([data-frame], [data-frame] > main) {
+	background: var(--br-frame);
+}
+
+:root [data-top-bar="desktop"] {
+	border-color: transparent;
+}
+
+:root:has([data-home-app]) [data-top-bar="desktop"] {
+	background: transparent;
+}
+
+[data-top-bar="desktop"] [data-account] {
+	color: var(--br-ink);
+}
+
+[data-home-app] [data-app-tile] {
+	border: 0;
+	border-radius: var(--br-radius-box);
+	background: var(--br-raised);
+	box-shadow: var(--br-raised-shadow);
+}
+
+@media (hover: hover) {
+	[data-home-app] [data-app-tile]:hover {
+		background: var(--br-raised-hover);
+	}
+}
+
+[data-home-app] [data-app-tile] * {
+	font-weight: 500;
+}
+
+[data-home-app] [data-act-panel] {
+	padding: 1rem 1.25rem 0.5rem;
+	border-radius: var(--br-radius-box);
+	background: var(--br-raised);
+	box-shadow: var(--br-raised-shadow);
+}
+
+[data-home-app] [data-act-panel] > :last-child > :last-child {
+	border-block-end: 0;
+}
+
+[data-home-app] [data-act-head] h2 {
+	font: var(--semantic-typography-ui-lead);
+	font-weight: 500;
+}
+
+[data-home-app] [data-person-initial] {
+	background: var(--br-raised);
+	box-shadow: var(--br-raised-shadow);
+}

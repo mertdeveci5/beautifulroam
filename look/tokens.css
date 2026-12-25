@@ -1,0 +1,159 @@
+/* Pi Roam's design tokens with this look's values. Each colour is written once for both schemes: `light-dark()` follows
+ * the `color-scheme` Pi Roam sets, so its Light, Dark and System all work. Three classes' weight, since Pi Roam's own dark
+ * values are set with two. */
+
+:root:root:root {
+	/* The surfaces: a quiet frame, white panes on it, and what is raised off a pane. */
+	--br-frame: light-dark(oklch(0.92 0.003 286), oklch(0.182 0 0));
+	--br-pane: light-dark(oklch(1 0 0), oklch(0.245 0 0));
+	--br-raised: light-dark(oklch(1 0 0), oklch(0.31 0 0));
+	--br-raised-hover: light-dark(oklch(0.985 0 0), oklch(0.345 0 0));
+	--br-raised-pressed: light-dark(oklch(0.965 0 0), oklch(0.29 0 0));
+	--br-well: light-dark(oklch(0.141 0.005 286 / 0.05), oklch(0.965 0.005 286 / 0.07));
+	--br-well-hover: light-dark(oklch(0.141 0.005 286 / 0.08), oklch(0.965 0.005 286 / 0.1));
+	--br-wash: light-dark(oklch(0 0 0 / 0.045), oklch(1 0 0 / 0.06));
+	--br-glass: light-dark(oklch(0.995 0.002 264 / 0.82), oklch(0.3 0 0 / 0.86));
+	--br-sheet: light-dark(oklch(0.99 0.001 264 / 0.94), oklch(0.245 0 0 / 0.95));
+
+	/* The inks. Blue is for what can be acted on and what waits for you, nothing else. */
+	--br-ink: light-dark(oklch(0.141 0.005 286), oklch(0.95 0 0));
+	--br-muted: light-dark(oklch(0.5 0.014 286), oklch(0.72 0 0));
+	--br-face: light-dark(oklch(0.42 0.012 286), oklch(0.8 0 0));
+	--br-line: light-dark(oklch(0 0 0 / 0.08), oklch(1 0 0 / 0.1));
+	--br-dots: light-dark(oklch(0 0 0 / 0.3), oklch(1 0 0 / 0.35));
+	--br-blue: light-dark(oklch(0.54 0.23 263), oklch(0.75 0.13 260));
+	--br-blue-fill: oklch(0.59 0.22 263);
+
+	/* The corners: controls, boxes, panes. */
+	--br-radius-control: 0.5rem;
+	--br-radius-box: 0.875rem;
+	--br-radius-pane: 1.125rem;
+	--br-gap: 0.375rem;
+	--br-hair: 0.5px;
+
+	--br-pane-shadow:
+		0 0 0 var(--br-hair) light-dark(oklch(0 0 0 / 0.18), oklch(1 0 0 / 0.16)), inset 0 1px 0
+		light-dark(oklch(1 0 0 / 0.9), oklch(1 0 0 / 0.03)), 0 1px 2px light-dark(oklch(0 0 0 / 0.05), oklch(0 0 0 / 0.2)),
+		0 10px 24px -14px light-dark(oklch(0 0 0 / 0.16), oklch(0 0 0 / 0.5));
+	--br-raised-shadow:
+		inset 0 1px 0 light-dark(oklch(1 0 0), oklch(1 0 0 / 0.05)), 0 0 0 var(--br-hair)
+		light-dark(oklch(0.25 0.02 264 / 0.18), oklch(1 0 0 / 0.14)), 0 1px 2px
+		light-dark(oklch(0.25 0.03 264 / 0.12), oklch(0 0 0 / 0.2)), 0 3px 8px -3px
+		light-dark(oklch(0.25 0.03 264 / 0.14), oklch(0 0 0 / 0.2));
+	--br-float-shadow:
+		0 0 0 var(--br-hair) light-dark(oklch(0 0 0 / 0.14), oklch(1 0 0 / 0.18)), 0 12px 32px -12px
+		light-dark(oklch(0.25 0.03 264 / 0.28), oklch(0 0 0 / 0.6)), 0 2px 6px -2px
+		light-dark(oklch(0.25 0.03 264 / 0.12), oklch(0 0 0 / 0.35));
+	--br-action-shadow:
+		inset 0 1px 0 oklch(1 0 0 / 0.28), 0 0 0 var(--br-hair) oklch(0.45 0.22 265 / 0.55), 0 1px 2px
+		oklch(0.3 0.12 265 / 0.25);
+
+	--br-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+	/* Pi Roam's tokens. */
+	--semantic-color-background-canvas: var(--br-pane);
+	--semantic-color-background-surface: light-dark(oklch(0.985 0.001 286), oklch(0.275 0 0));
+	--semantic-color-background-activity: var(--br-well);
+	--semantic-color-background-backdrop: light-dark(oklch(0.2 0.01 286 / 0.2), oklch(0 0 0 / 0.45));
+	--semantic-color-background-skeleton: var(--br-well);
+	--semantic-color-background-fill-ghost-neutral-hover: var(--br-wash);
+	--semantic-color-background-fill-ghost-neutral-active: light-dark(oklch(0 0 0 / 0.08), oklch(1 0 0 / 0.1));
+	--semantic-color-background-fill-ghost-hover: var(--br-wash);
+	--semantic-color-background-fill-ghost-active: light-dark(oklch(0 0 0 / 0.08), oklch(1 0 0 / 0.1));
+	--semantic-color-background-fill-ghost-information-hover: oklch(0.67 0.19 263 / 0.1);
+	--semantic-color-background-fill-ghost-information-active: oklch(0.67 0.19 263 / 0.16);
+	--semantic-color-background-fill-primary: var(--br-blue-fill);
+	--semantic-color-background-fill-primary-hover: oklch(0.56 0.22 263);
+	--semantic-color-background-fill-primary-active: oklch(0.52 0.21 263);
+	--semantic-color-background-fill-primary-information: var(--br-blue-fill);
+	--semantic-color-background-fill-primary-information-hover: oklch(0.56 0.22 263);
+	--semantic-color-background-fill-primary-information-active: oklch(0.52 0.21 263);
+	--semantic-color-background-fill-selected: var(--br-blue-fill);
+	--semantic-color-background-fill-selected-hover: oklch(0.56 0.22 263);
+	--semantic-color-background-fill-selected-active: oklch(0.52 0.21 263);
+	--semantic-color-background-fill-secondary: light-dark(oklch(0.96 0.002 286), oklch(0.32 0 0));
+	--semantic-color-background-fill-secondary-hover: light-dark(oklch(0.94 0.002 286), oklch(0.36 0 0));
+	--semantic-color-background-fill-secondary-active: light-dark(oklch(0.915 0.003 286), oklch(0.29 0 0));
+	--semantic-color-background-fill-secondary-information: light-dark(oklch(0.96 0.02 263), oklch(0.32 0.05 263));
+	--semantic-color-background-fill-secondary-information-hover: light-dark(oklch(0.94 0.03 263), oklch(0.36 0.06 263));
+	--semantic-color-background-fill-secondary-information-active: light-dark(oklch(0.92 0.04 263), oklch(0.3 0.05 263));
+
+	--semantic-color-text-primary: var(--br-ink);
+	--semantic-color-text-secondary: var(--br-muted);
+	--semantic-color-text-link: var(--br-blue);
+	--semantic-color-text-information: var(--br-blue);
+	--semantic-color-text-on-primary-fill: oklch(1 0 0);
+	--semantic-color-border-primary: light-dark(oklch(0 0 0 / 0.2), oklch(1 0 0 / 0.24));
+	--semantic-color-border-secondary: var(--br-line);
+	--semantic-color-border-edge: var(--br-line);
+	--semantic-color-border-information: var(--br-blue);
+	--semantic-color-focus-ring: light-dark(oklch(0.67 0.19 263), oklch(0.72 0.17 263));
+	--semantic-color-focus-halo: oklch(0.67 0.19 263 / 0.4);
+
+	--semantic-dimension-radius-small: 0.375rem;
+	--semantic-dimension-radius-medium: var(--br-radius-control);
+	--semantic-dimension-radius-large: var(--br-radius-box);
+
+	--semantic-shadow-popup: var(--br-float-shadow);
+	--semantic-shadow-sticky: 0 8px 20px -12px light-dark(oklch(0 0 0 / 0.2), oklch(0 0 0 / 0.6));
+
+	--semantic-font-family-ui:
+		-apple-system, blinkmacsystemfont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", roboto, system-ui,
+		sans-serif;
+	--semantic-font-family-prose: var(--semantic-font-family-ui);
+	--semantic-font-family-code: "Geist Mono", ui-monospace, "SF Mono", sfmono-regular, menlo, consolas, monospace;
+
+	/* No bold: size and ink make the order, weight only marks. */
+	--semantic-font-weight-emphasis: 500;
+	--semantic-font-weight-ui-emphasis: 500;
+	--semantic-font-weight-ui-selected: 400;
+	--semantic-typography-ui-label-font-weight: 400;
+	--semantic-typography-ui-tertiary-font-weight: 400;
+	--semantic-typography-heading-app-1-font-weight: 500;
+	--semantic-typography-heading-app-2-font-weight: 500;
+	--semantic-typography-heading-app-3-font-weight: 500;
+	--semantic-typography-heading-app-4-font-weight: 500;
+	--semantic-typography-heading-app-5-font-weight: 500;
+	--semantic-typography-heading-app-6-font-weight: 500;
+
+	--semantic-transition-movement-popup-duration: 200ms;
+	--semantic-transition-movement-popup-timing-function: var(--br-ease);
+}
+
+/* A screen of one dot per pixel has no half ones: an edge drawn there would come and go. */
+@media (resolution < 1.5dppx) {
+	:root:root:root {
+		--br-hair: 1px;
+	}
+}
+
+/* A desk's sizes. A phone keeps Pi Roam's, which are the right ones for a thumb and never make iOS zoom a field. */
+@media (width >= 48rem) {
+	:root:root:root {
+		--semantic-typography-ui-primary-font-size: 0.8125rem;
+		--semantic-typography-ui-primary-line-height: 1.538462;
+		--semantic-typography-ui-secondary-font-size: 0.8125rem;
+		--semantic-typography-ui-secondary-line-height: 1.384615;
+		--semantic-typography-ui-tertiary-font-size: 0.6875rem;
+		--semantic-typography-ui-tertiary-line-height: 1.454545;
+		--semantic-typography-ui-label-font-size: 0.8125rem;
+		--semantic-typography-ui-label-line-height: 1.538462;
+		--semantic-typography-ui-lead-font-size: 0.875rem;
+		--semantic-typography-ui-lead-line-height: 1.571429;
+		--semantic-typography-ui-search-dialog-input-font-size: 0.875rem;
+		--semantic-typography-prose-primary-font-size: 0.8125rem;
+		--semantic-typography-prose-primary-line-height: 1.846154;
+		--semantic-typography-prose-secondary-font-size: 0.8125rem;
+		--semantic-typography-prose-secondary-line-height: 1.692308;
+		--semantic-typography-code-primary-font-size: 0.75rem;
+		--semantic-typography-code-primary-line-height: 1.666667;
+		--semantic-typography-code-secondary-font-size: 0.71875rem;
+		--semantic-typography-code-secondary-line-height: 1.652174;
+		--semantic-typography-heading-app-1-font-size: 1.375rem;
+		--semantic-typography-heading-app-2-font-size: 1.25rem;
+		--semantic-typography-heading-app-3-font-size: 1.125rem;
+		--semantic-typography-heading-app-4-font-size: 1rem;
+		--semantic-typography-heading-app-5-font-size: 0.9375rem;
+		--semantic-typography-heading-app-6-font-size: 0.875rem;
+	}
+}
