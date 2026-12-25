@@ -221,7 +221,7 @@
 	--line-end: 2.375rem;
 }
 
-.rail :has([data-beautifulroam-session]) > [data-coding-more] {
+.rail [data-coding-item-of="session"] :has([data-beautifulroam-session]) > [data-coding-more] {
 	position: absolute;
 	inset-block-end: -0.1875rem;
 	inset-inline-end: -0.25rem;

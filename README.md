@@ -70,9 +70,14 @@ Use Node 26.15.1 or newer.
 
 ```sh
 npm install --ignore-scripts
-npm run check      # types, format, and the plugin as Pi Roam would load it
-npm test           # the last words, on a real server with a real worker
-npm run test:page  # the list in a browser: PI_ROAM_BROWSER_TESTS=1 CHROMIUM_BIN=<path to Chromium>
+npm run check  # types, format, and the plugin as Pi Roam would load it
+npm test       # the last words, on a real server with a session's real worker
+```
+
+The tests of the page run in a browser. They are skipped unless you name one:
+
+```sh
+PI_ROAM_BROWSER_TESTS=1 CHROMIUM_BIN=<path to Chromium> npm test
 ```
 
 To try your copy, install its folder with `pi-roam plugin install <folder>`, then run `pi-roam apply` after each change.

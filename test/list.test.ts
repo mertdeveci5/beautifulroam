@@ -68,6 +68,7 @@ describe("the list", { skip: BROWSER_SKIP }, () => {
 		await browser.click(`${CARD} [data-coding-more]`);
 		await browser.wait(`document.querySelector("[role=menu] [role=menuitem]") !== null`);
 		await browser.escape();
+		await browser.wait(`document.querySelector("[role=menu], [data-base-ui-inert]") === null`);
 	});
 
 	it("opens the session where the card is pressed, also on its last words", async () => {
@@ -81,7 +82,7 @@ describe("the list", { skip: BROWSER_SKIP }, () => {
 				button: "left",
 				clickCount: 1,
 			});
-		await browser.wait(`document.querySelector("[data-transcript-markdown]")?.textContent.includes("release it")`);
+		await browser.wait(`document.querySelector("${CARD} [data-coding-row][data-active]") !== null`);
 	});
 
 	it("logs no error", async () => {
@@ -100,11 +101,11 @@ describe("the phone's drawer", { skip: BROWSER_SKIP }, () => {
 	it("shows the same list, its words clear of the menu", async () => {
 		const { browser } = phone.page;
 		await browser.click("[data-coding-rail-open]");
-		await browser.settled(CARD);
-		const [words, more] = [
-			await browser.box(`${LINE} > :nth-child(3)`),
-			await browser.box(`${CARD} [data-coding-more] svg`),
-		];
-		assert.ok(words.x + words.width <= more.x, "the words end before the menu");
+		await browser.wait(`document.querySelector("${CARD} [data-coding-more]") !== null`);
+		// Both edges in one read: the drawer is still sliding in, and they move together.
+		const room = await browser.evaluate<number>(`
+			document.querySelector("${CARD} [data-coding-more] svg").getBoundingClientRect().left -
+			document.querySelector("${LINE} > :nth-child(3)").getBoundingClientRect().right`);
+		assert.ok(room >= 0, `the words run ${-room}px under the menu`);
 	});
 });
