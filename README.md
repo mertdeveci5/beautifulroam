@@ -47,8 +47,8 @@ Copy, reply and the numbers under the composer show when you point at them, and 
 **At home in the Mac app.** The window has no bar of its own: its buttons stand above the list, and the pane reaches the
 top beside them.
 
-**It weighs little.** About 20 kB on the page and nothing to download besides. While an agent works, the page does about
-as much work as without the plugin: the one thing that moves is drawn by the browser alone.
+**It weighs little.** About 20 kB on the page and no fonts or pictures to download. In the nine seconds in which a session
+starts and its agent works, the browser is busy for 0.9 s with the plugin and 0.7 s without it.
 
 It works in light and dark, on a phone, with reduced motion and reduced transparency, and in English and German.
 

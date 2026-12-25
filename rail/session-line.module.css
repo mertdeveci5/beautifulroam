@@ -73,7 +73,7 @@
 }
 
 /* At work a light turns behind a sheet of dots at the face's corner, parted from it by a ring of what lies behind the
- * row. Only its angle moves, which the browser does by itself: a list of working sessions costs the page nothing. */
+ * row. Only its angle moves, which the browser does without laying the page out again. */
 .light {
 	position: relative;
 	grid-area: face;

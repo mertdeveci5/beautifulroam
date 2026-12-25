@@ -13,7 +13,7 @@
 - Conversations are set closer. Copy, reply and the time under an answer show when you point at it, and so do the
   numbers under the composer.
 - The list on a phone is solid instead of glass.
-- Lighter: a face is one path instead of 25 circles, the light at a working one costs the page nothing, and the README's
+- Lighter: a face is one path instead of 25 circles, the light at a working one is a single animation, and the README's
   pictures are no longer part of what is installed.
 
 ### Removed
